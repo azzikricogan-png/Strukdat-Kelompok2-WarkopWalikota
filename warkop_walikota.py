@@ -44,3 +44,47 @@ class ZikriMenuLinkedList:
         while p is not None:
             print(f"{p.kode} | {p.nama} | {p.kategori} | Rp{p.harga:,} | {p.stok}")
             p = p.next
+# ================= MODUL 3 (AMEL) =================
+class AmelNodeItem:
+    def __init__(self, kode, nama, kategori, harga, jumlah):
+        self.kode = kode
+        self.nama = nama
+        self.kategori = kategori
+        self.harga = harga
+        self.jumlah = jumlah
+        self.next = None
+
+
+class AmelStackPesanan:
+    def __init__(self):
+        self.top = None
+
+    def amel_push(self, item):
+        item.next = self.top
+        self.top = item
+
+    def amel_pop(self):
+        if self.top is None:
+            return None
+        item = self.top
+        self.top = item.next
+        item.next = None
+        return item
+
+    def amel_total(self):
+        total = 0
+        p = self.top
+        while p is not None:
+            total += p.harga * p.jumlah
+            p = p.next
+        return total
+
+    def amel_ambil_semua(self):
+        # pindahkan isi stack ke linked list sesuai urutan input
+        kepala = None
+        item = self.citra_pop()
+        while item is not None:
+            item.next = kepala
+            kepala = item
+            item = self.citra_pop()
+        return kepala
