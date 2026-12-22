@@ -104,3 +104,33 @@ class AmelNodeStruk:
             teks += f"  {p.nama} x{p.jumlah} = Rp{p.harga * p.jumlah:,}\n"
             p = p.next
         return teks + f"  TOTAL: Rp{self.total:,}"
+
+class AmelRiwayatDLL:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def amel_simpan(self, struk):
+        if self.head is None:
+            self.head = self.tail = struk
+        else:
+            struk.prev = self.tail
+            self.tail.next = struk
+            self.tail = struk
+
+    def amel_navigasi(self):
+        p = self.tail
+        if p is None:
+            print("Belum ada struk.")
+            return
+        while True:
+            print("\n" + p.citra_teks())
+            pilih = input("[p] sebelumnya, [n] berikutnya, [k] kembali: ").lower()
+            if pilih == "k":
+                return
+            elif pilih == "p" and p.prev is not None:
+                p = p.prev
+            elif pilih == "n" and p.next is not None:
+                p = p.next
+            else:
+                print("Sudah di ujung atau pilihan salah.")
