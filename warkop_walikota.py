@@ -134,3 +134,27 @@ class AmelRiwayatDLL:
                 p = p.next
             else:
                 print("Sudah di ujung atau pilihan salah.")
+
+# ================= MODUL 2 (NIAR) =================
+class NiarNodeAntrean:
+    def __init__(self, nomor, items):
+        self.nomor = nomor
+        self.items = items
+        self.next = None
+
+    def Niar_hanya_minuman(self):
+        p = self.items
+        while p is not None:
+            if p.kategori != "Minuman":
+                return False
+            p = p.next
+        return True
+
+    def Niar_teks(self):
+        jenis = "PRIORITAS" if self.Niar_hanya_minuman() else "Biasa"
+        teks = f"Pesanan #{self.nomor} ({jenis}):"
+        p = self.items
+        while p is not None:
+            teks += f" {p.nama} x{p.jumlah};"
+            p = p.next
+        return teks                
