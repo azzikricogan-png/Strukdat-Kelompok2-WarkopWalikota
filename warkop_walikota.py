@@ -82,11 +82,11 @@ class AmelStackPesanan:
     def amel_ambil_semua(self):
         # pindahkan isi stack ke linked list sesuai urutan input
         kepala = None
-        item = self.citra_pop()
+        item = self.amel_pop()
         while item is not None:
             item.next = kepala
             kepala = item
-            item = self.citra_pop()
+            item = self.amel_pop()
         return kepala
 
 class AmelNodeStruk:
@@ -124,7 +124,7 @@ class AmelRiwayatDLL:
             print("Belum ada struk.")
             return
         while True:
-            print("\n" + p.citra_teks())
+            print("\n" + p.amel_teks())
             pilih = input("[p] sebelumnya, [n] berikutnya, [k] kembali: ").lower()
             if pilih == "k":
                 return
@@ -157,4 +157,48 @@ class NiarNodeAntrean:
         while p is not None:
             teks += f" {p.nama} x{p.jumlah};"
             p = p.next
-        return teks                
+        return teks      
+
+class NiarAntreanDapur:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def Niar_enqueue(self, baru):
+        if self.head is None:
+            self.head = self.tail = baru
+        elif not baru.Niar_hanya_minuman():
+            self.tail.next = baru
+            self.tail = baru
+        elif not self.head.Niar_hanya_minuman():
+            baru.next = self.head
+            self.head = baru
+        else:
+            p = self.head
+            while p.next is not None and p.next.Niar_hanya_minuman():
+                p = p.next
+            baru.next = p.next
+            p.next = baru
+            if baru.next is None:
+                self.tail = baru
+
+    def Niar_dequeue(self):
+        if self.head is None:
+            return None
+        keluar = self.head
+        self.head = keluar.next
+        if self.head is None:
+            self.tail = None
+        keluar.next = None
+        return keluar
+
+    def Niar_peek(self):
+        return self.head
+
+    def Niar_tampilkan_antrean(self):
+        if self.head is None:
+            print("Antrean kosong.")
+        p = self.head
+        while p is not None:
+            print(p.Niar_teks())
+            p = p.next              
