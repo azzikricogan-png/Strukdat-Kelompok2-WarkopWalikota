@@ -88,3 +88,19 @@ class AmelStackPesanan:
             kepala = item
             item = self.citra_pop()
         return kepala
+
+class AmelNodeStruk:
+    def __init__(self, nomor, items, total):
+        self.nomor = nomor
+        self.items = items
+        self.total = total
+        self.prev = None
+        self.next = None
+
+    def amel_teks(self):
+        teks = f"Struk #{self.nomor}\n"
+        p = self.items
+        while p is not None:
+            teks += f"  {p.nama} x{p.jumlah} = Rp{p.harga * p.jumlah:,}\n"
+            p = p.next
+        return teks + f"  TOTAL: Rp{self.total:,}"
