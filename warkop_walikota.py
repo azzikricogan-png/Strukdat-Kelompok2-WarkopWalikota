@@ -256,3 +256,116 @@ class IfaPengurut:
         with open("laporan_warkop_walikota.txt", "w", encoding="utf-8") as berkas:
             berkas.write(teks)
         print("\n" + teks)
+
+# ================= MENU UTAMA (NIAR) =================
+class NiarAplikasiKasir:
+    def __init__(self):
+        self.katalog = ZikriMenuLinkedList()
+        self.antrean = NiarAntreanDapur()
+        self.riwayat = AmelRiwayatDLL()
+        self.pengurut = IfaPengurut()
+        self.nomor = 1
+        self.katalog.zikri_tambah_menu(ZikriNodeMenu("104", "Kopi Susu Gula Aren", "Minuman", 15000, 10))
+        self.katalog.zikri_tambah_menu(ZikriNodeMenu("102", "Es Teh Tarik", "Minuman", 12000, 8))
+        self.katalog.zikri_tambah_menu(ZikriNodeMenu("107", "Pisang Epe Cokelat Keju", "Makanan", 18000, 5))
+        self.katalog.zikri_tambah_menu(ZikriNodeMenu("101", "Jalangkote (isi 3)", "Makanan", 10000, 12))
+
+    def niar_input_angka(self, pesan):
+        while True:
+            teks = input(pesan).strip()
+            if teks.isdecimal() and int(teks) > 0:
+                return int(teks)
+            print("Masukkan angka lebih dari 0.")
+
+    def niar_sisipkan_menu(self):
+        acuan = input("Sisipkan setelah kode: ").strip()
+        kode = input("Kode baru: ").strip()
+        nama = input("Nama: ").strip()
+        kategori = input("Kategori (Makanan/Minuman): ").strip().capitalize()
+        if kode == "" or nama == "" or (kategori != "Makanan" and kategori != "Minuman"):
+            print("Data tidak valid.")
+            return
+        harga = self.niar_input_angka("Harga: ")
+        stok = self.niar_input_angka("Stok: ")
+        if self.katalog.zikri_insert_after(acuan, ZikriNodeMenu(kode, nama, kategori, harga, stok)):
+            print("Menu berhasil disisipkan.")
+        else:
+            print("Gagal: kode acuan tidak ada atau kode baru sudah dipakai.")
+
+    def niar_undo(self, stack):
+        item = stack.amel_pop()
+        if item is None:
+            print("Tidak ada item untuk di-undo.")
+            return
+        self.katalog.zikri_cari(item.kode).stok += item.jumlah
+        print(f"Undo: {item.nama} x{item.jumlah} dibatalkan.")
+
+    def niar_buat_pesanan(self):
+        stack = AmelStackPesanan()
+        while True:
+            self.katalog.zikri_tampilkan()
+            print(f"Total sementara: Rp{stack.amel_total():,}")
+            kode = input("Kode menu / [u] undo / [b] bayar / [x] batal: ").strip().lower()
+            if kode == "u":
+                self.niar_undo(stack)
+            elif kode == "x":
+                while stack.top is not None:
+                    self.niar_undo(stack)
+                return
+            elif kode == "b":
+                if stack.top is None:
+                    print("Pesanan masih kosong.")
+                    continue
+                total = stack.amel_total()
+                items = stack.amel_ambil_semua()
+                struk = AmelNodeStruk(self.nomor, items, total)
+                self.riwayat.amel_simpan(struk)
+                self.antrean.niar_enqueue(NiarNodeAntrean(self.nomor, items))
+                self.nomor += 1
+                print("\nLUNAS\n" + struk.amel_teks())
+                return
+            else:
+                menu = self.katalog.zikri_cari(kode)
+                if menu is None:
+                    print("Kode tidak ditemukan.")
+                    continue
+                jumlah = self.niar_input_angka("Jumlah: ")
+                if jumlah > menu.stok:
+                    print("Stok tidak cukup.")
+                    continue
+                menu.stok -= jumlah
+                stack.amel_push(AmelNodeItem(menu.kode, menu.nama, menu.kategori, menu.harga, jumlah))
+
+    def niar_jalankan(self):
+        while True:
+            print("\n=== WARKOP WALIKOTA ===")
+            print("1. Katalog menu\n2. Menu urut stok terbanyak\n3. Sisipkan menu")
+            print("4. Buat pesanan\n5. Lihat antrean\n6. Lihat antrean terdepan")
+            print("7. Proses pesanan\n8. Riwayat struk\n0. TUTUP KASIR")
+            pilih = input("Pilih: ").strip()
+            if pilih == "1":
+                self.katalog.zikri_tampilkan()
+            elif pilih == "2":
+                self.pengurut.ifa_menu_stok_terbanyak(self.katalog)
+            elif pilih == "3":
+                self.niar_sisipkan_menu()
+            elif pilih == "4":
+                self.niar_buat_pesanan()
+            elif pilih == "5":
+                self.antrean.niar_tampilkan_antrean()
+            elif pilih == "6":
+                depan = self.antrean.niar_peek()
+                print(depan.niar_teks() if depan else "Antrean kosong.")
+            elif pilih == "7":
+                selesai = self.antrean.niar_dequeue()
+                print("Selesai dimasak: " + selesai.niar_teks() if selesai else "Antrean kosong.")
+            elif pilih == "8":
+                self.riwayat.amel_navigasi()
+            elif pilih == "0":
+                self.pengurut.ifa_tutup_kasir(self.riwayat)
+                break
+            else:
+                print("Pilihan tidak ada.")
+
+
+NiarAplikasiKasir().niar_jalankan()    
