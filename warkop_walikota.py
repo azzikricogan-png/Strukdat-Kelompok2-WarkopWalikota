@@ -201,4 +201,38 @@ class NiarAntreanDapur:
         p = self.head
         while p is not None:
             print(p.Niar_teks())
-            p = p.next              
+            p = p.next
+
+# ================= MODUL 4 (IFA) =================
+class IfaNodeData:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class IfaPengurut:
+    def ifa_selection_sort(self, head, ambil_nilai):
+        posisi = head
+        while posisi is not None:
+            terbesar = posisi
+            p = posisi.next
+            while p is not None:
+                if ambil_nilai(p.data) > ambil_nilai(terbesar.data):
+                    terbesar = p
+                p = p.next
+            posisi.data, terbesar.data = terbesar.data, posisi.data   # swap
+            posisi = posisi.next
+        return head
+
+    def ifa_salin(self, sumber):
+        # salinan agar urutan data asli tidak berubah
+        head = tail = None
+        while sumber is not None:
+            baru = IfaNodeData(sumber)
+            if head is None:
+                head = tail = baru
+            else:
+                tail.next = baru
+                tail = baru
+            sumber = sumber.next
+        return head          
