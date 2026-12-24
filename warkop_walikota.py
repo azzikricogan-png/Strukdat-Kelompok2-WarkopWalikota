@@ -235,4 +235,11 @@ class IfaPengurut:
                 tail.next = baru
                 tail = baru
             sumber = sumber.next
-        return head          
+        return head      
+        
+    def ifa_menu_stok_terbanyak(self, katalog):
+        p = self.ifa_selection_sort(self.ifa_salin(katalog.head), lambda m: m.stok)
+        print("\nMenu berdasarkan stok terbanyak:")
+        while p is not None:
+            print(f"{p.data.nama} - {p.data.stok} porsi")
+            p = p.next
