@@ -243,3 +243,16 @@ class IfaPengurut:
         while p is not None:
             print(f"{p.data.nama} - {p.data.stok} porsi")
             p = p.next
+
+    def ifa_tutup_kasir(self, riwayat):
+        p = self.ifa_selection_sort(self.ifa_salin(riwayat.head), lambda s: s.total)
+        teks = "LAPORAN WARKOP WALIKOTA (Omzet Terbesar)\n\n"
+        omzet = 0
+        while p is not None:
+            teks += p.data.amel_teks() + "\n\n"
+            omzet += p.data.total
+            p = p.next
+        teks += f"TOTAL OMZET: Rp{omzet:,}\n"
+        with open("laporan_warkop_walikota.txt", "w", encoding="utf-8") as berkas:
+            berkas.write(teks)
+        print("\n" + teks)
